@@ -58,4 +58,4 @@ Em operações de alimentos perecíveis, acompanhar apenas o **faturamento bruto
 ## 👤 Autor
 
 **Gabriel Ramos** — Analista de Dados & BI  
-[LinkedIn](https://www.linkedin.com/in/gabriel-ramos-dados) | [GitHub](https://github.com/gabriel-ramos-dados)
+[LinkedIn](https://www.linkedin.com/in/gabriel-artur-ramos/) | [GitHub](https://github.com/arturdata)
