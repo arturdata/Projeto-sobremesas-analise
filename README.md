@@ -11,7 +11,7 @@ Em operações de alimentos perecíveis, acompanhar apenas o **faturamento bruto
 1. Qual é o **Lucro Líquido Real** após descontar tanto o custo dos itens vendidos quanto o custo integral da produção perdida?
 2. Quais **canais de venda** (feiras de rua, hospital ou B2B) entregam maior volume e maior conversão em lucro?
 3. Quais **produtos** sustentam o lucro da operação e quais estão corroendo a margem por excesso de produção?
-4. Como a **sazonalidade e o mix de categorias** impactam o ticket médio?
+4. Como o **mix de categorias e canais** impacta o ticket médio da operação?
 
 ---
 
@@ -20,19 +20,19 @@ Em operações de alimentos perecíveis, acompanhar apenas o **faturamento bruto
 ![Dashboard Executivo](02_dashboard_executivo.png)
 
 ### Principais KPIs Monitorados
-* **Faturamento Total:** `$2,729.00`
-* **Lucro Líquido Real:** `$1,801.61` *(Receita Total − Custo Total Produzido, incluindo perdas)*
-* **Margem Líquida Real:** `66.02%`
-* **Ticket Médio:** `$113.71`
-* **Prejuízo por Sobra:** `$43.63`
+* **Faturamento Total:** `R$ 2.729,00`
+* **Lucro Líquido Real:** `R$ 1.801,61` *(Receita Total − Custo Total Produzido, incluindo perdas)*
+* **Margem Líquida Real:** `66,02%`
+* **Ticket Médio:** `R$ 113,71`
+* **Prejuízo por Sobra:** `R$ 43,63`
 
 ---
 
 ## 💡 Principais Insights de Negócio
 
-* **Concentração de Receita em Feiras:** O canal **Feira Domingo Bolos** lidera com `$1,225.00` em faturamento e `$874.02` em lucro líquido (`71.3%` de margem), seguido por **Feira Sábado Calçadão** (`$750.00` de receita).
-* **Gargalo de Desperdício Concentrado em 2 Itens:** Apenas dois produtos perecíveis — **Salada Proteica Frango (500ml)** (`$17.28`) e **Salada de Frutas Gourmet (300ml)** (`$16.02`) — concentram **`76.3%` de todo o prejuízo por sobra** (`$33.30` de `$43.63`), indicando necessidade de ajuste no lote de produção diária para o canal Hospital.
-* **Produtos Campeões de Margem:** **Salada de Frutas Gourmet (300ml)** (`$213.78` de lucro líquido), **Rabanada Recheada** (`$191.55`) e **Fatia Bolo Ouro Branco** (`$161.60`) lideram a geração de caixa.
+* **Concentração de Receita em Feiras:** O canal **Feira Domingo Bolos** lidera com `R$ 1.225,00` em faturamento e `R$ 874,02` em lucro líquido (`71,3%` de margem), seguido por **Feira Sábado Calçadão** (`R$ 750,00` de receita).
+* **Gargalo de Desperdício Concentrado em 2 Itens:** Apenas dois produtos perecíveis — **Salada Proteica Frango (500ml)** (`R$ 17,28`) e **Salada de Frutas Gourmet (300ml)** (`R$ 16,02`) — concentram **`76,3%` de todo o prejuízo por sobra** (`R$ 33,30` de `R$ 43,63`), indicando necessidade de ajuste no lote de produção diária para o canal Hospital.
+* **Produtos Campeões de Margem:** **Salada de Frutas Gourmet (300ml)** (`R$ 213,78` de lucro líquido), **Rabanada Recheada** (`R$ 191,55`) e **Fatia Bolo Ouro Branco** (`R$ 161,60`) lideram a geração de caixa.
 
 ---
 
@@ -40,8 +40,8 @@ Em operações de alimentos perecíveis, acompanhar apenas o **faturamento bruto
 
 ![Modelagem Star Schema](01_modelagem_star_schema.png)
 
-* **Tabela Fato (`fProducao_perdas`):** Registro granular de produção, vendas, custos unitários e sobras por operação.
-* **Tabelas Dimensão (`dProdutos`, `dCanais`, `dCalendario`):** Separação entre atributos descritivos e métricas para evitar duplicação e garantir performance nas filtragens.
+* **Tabelas Fato (`fVendas` e `fProducao_Perdas`):** Registros granulares das vendas realizadas por canal/produto e do volume produzido, custos unitários e sobras operacionais.
+* **Tabelas Dimensão (`dProdutos` e `dCanais`):** Tabelas cadastrais conectadas às fatos em relacionamentos `1:*` para evitar duplicação de atributos e garantir filtragem cruzada consistente.
 * **DAX (Data Analysis Expressions):** Medidas explícitas com `SUMX` para cálculo preciso de receita, custo de produção total, lucro líquido real após perdas, margem percentual e ticket médio.
 * **Evolução do Projeto (V1 $\rightarrow$ V2):** A versão inicial (`Tabela de venda de doces (projeto).xlsx`) estruturava o controle básico de custos e fiados em Excel (`SOMASES`, `CONT.SES`, `PROCV`); na V2, a base foi remodelada em Star Schema e migrada para um painel executivo interativo no Power BI.
 
